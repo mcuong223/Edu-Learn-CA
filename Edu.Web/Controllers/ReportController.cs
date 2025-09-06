@@ -3,6 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Edu.Web.Controllers
 {
+    // animal => eat
+    // dog : animal => eat
+
+    // animal.eat
+
     [ApiController]
     [Route("[controller]")]
     public class ReportController : ControllerBase
@@ -16,7 +21,9 @@ namespace Edu.Web.Controllers
         [HttpGet(Name = "report")]
         public async Task<IActionResult> Export()
         {
-            await _reportService.ExportReport();
+            // authentication
+            int userId = 1;
+            await _reportService.ExportReport(userId);
             return Ok();
         }
     }

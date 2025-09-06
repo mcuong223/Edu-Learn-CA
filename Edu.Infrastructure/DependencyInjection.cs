@@ -10,39 +10,6 @@ using System.Threading.Tasks;
 
 namespace Edu.Infrastructure
 {
-    public class EduDbContext : DbContext
-    {
-
-    }
-
-    public class DataReadService : IDataReadService
-    {
-        private readonly EduDbContext eduDbContext;
-        public DataReadService(EduDbContext eduDbContext)
-        {
-            this.eduDbContext = eduDbContext;
-        }
-        public async Task<List<int>> GetData()
-        {
-            // var data = eduDbContext.Database.toli
-            // linq
-            return [1, 2, 3, 4, 5];
-        }
-    }
-
-    public class EmailService : IEmailService
-    {
-        public EmailService(IAmazon amazon, IUserManager userManager)
-        {
-
-        }
-        public async Task SendEmail(List<int> data, int userId)
-        {
-            var email = userManager.GetUserEmail(userId);
-            amazon.sendEmail(email);
-        }
-    }
-
     // extension method
     public static class DependencyInjection
     {
@@ -58,6 +25,7 @@ namespace Edu.Infrastructure
             // ...
             services.AddScoped<IDataReadService, DataReadService>();
             services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IGetEmail, GetEmailService>();
         }
     }
 }

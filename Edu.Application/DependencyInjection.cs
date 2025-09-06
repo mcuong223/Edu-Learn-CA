@@ -12,7 +12,7 @@ namespace Edu.Application
         public static void AddApplication(this IServiceCollection services)
         {
             // add application services
-            services.AddScoped<IReportService, ReportService>();
+            services.AddScoped<IReportService, ReportService2>();
         }
     }
 }
